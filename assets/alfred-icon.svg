@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="pearlGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8e8f0;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#c0c0c8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#888898;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="glowGradient" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.4" />
+      <stop offset="50%" style="stop-color:#d0d0e8;stop-opacity:0.2" />
+      <stop offset="100%" style="stop-color:#0a0a0f;stop-opacity:0" />
+    </radialGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="#0a0a0f" filter="url(#softGlow)"/>
+  
+  <!-- Outer glow ring -->
+  <circle cx="64" cy="64" r="56" fill="none" stroke="url(#pearlGradient)" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Main orb -->
+  <circle cx="64" cy="64" r="48" fill="url(#pearlGradient)" filter="url(#softGlow)"/>
+  
+  <!-- Inner highlight -->
+  <ellipse cx="52" cy="48" rx="18" ry="12" fill="url(#glowGradient)"/>
+  
+  <!-- Neural pattern lines -->
+  <g stroke="#707090" stroke-width="1.2" opacity="0.6">
+    <path d="M64 24 Q50 40 64 56 Q78 40 64 24" fill="none"/>
+    <path d="M64 56 Q50 72 64 88 Q78 72 64 56" fill="none"/>
+    <path d="M40 64 Q56 50 72 64 Q56 78 40 64" fill="none"/>
+    <path d="M72 64 Q88 50 104 64 Q88 78 72 64" fill="none"/>
+  </g>
+  
+  <!-- Center core -->
+  <circle cx="64" cy="64" r="8" fill="#404058" opacity="0.8"/>
+  <circle cx="64" cy="64" r="5" fill="url(#pearlGradient)"/>
+  
+  <!-- "A" for Alfred -->
+  <text x="64" y="70" font-family="system-ui, sans-serif" font-size="28" font-weight="600" 
+        fill="#1a1a24" text-anchor="middle" dominant-baseline="middle" opacity="0.9">A</text>
+  <text x="64" y="70" font-family="system-ui, sans-serif" font-size="28" font-weight="600" 
+        fill="url(#pearlGradient)" text-anchor="middle" dominant-baseline="middle" opacity="0.3">A</text>
+</svg>
